@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FichaMatriculaComponent } from './ficha-matricula/ficha-matricula';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [FichaMatriculaComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('ficha-matricula-ifes');
 }

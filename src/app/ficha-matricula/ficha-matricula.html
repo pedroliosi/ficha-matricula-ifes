@@ -1,0 +1,191 @@
+<div class="container">
+  <div style="text-align: center; margin-bottom: 20px;">
+    <img src="/colatina-vertical-cor.png" alt="Logo Colatina" style="height: 150px; width: auto;" />
+  </div>
+  <h1>Ficha de Matrícula - IFES</h1>
+
+  <form #formMatricula="ngForm" (ngSubmit)="cadastrar(formMatricula)">
+
+    <div class="campo">
+      <label for="nome">Nome Completo *</label>
+      <input
+        type="text"
+        id="nome"
+        name="nome"
+        [(ngModel)]="aluno.nome"
+        #nome="ngModel"
+        required
+        minlength="3">
+
+      <div class="erro" *ngIf="nome.invalid && (nome.touched || nome.dirty)">
+        <span *ngIf="nome.errors?.['required']">O nome é obrigatório.</span>
+        <span *ngIf="nome.errors?.['minlength']">O nome deve ter no mínimo 3 caracteres.</span>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="aluno.email"
+        #email="ngModel"
+        required
+        email>
+
+      <div class="erro" *ngIf="email.invalid && (email.touched || email.dirty)">
+        <span *ngIf="email.errors?.['required']">O e-mail é obrigatório.</span>
+        <span *ngIf="email.errors?.['email']">O e-mail está inválido.</span>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="idade">Idade *</label>
+      <input
+        type="number"
+        id="idade"
+        name="idade"
+        [(ngModel)]="aluno.idade"
+        #idade="ngModel"
+        required
+        min="18">
+
+      <div class="erro" *ngIf="idade.invalid && (idade.touched || idade.dirty)">
+        <span *ngIf="idade.errors?.['required']">A idade é obrigatória.</span>
+        <span *ngIf="idade.errors?.['min']">A idade mínima é 18 anos.</span>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="senha">Senha *</label>
+      <input
+        type="password"
+        id="senha"
+        name="senha"
+        [(ngModel)]="aluno.senha"
+        #senha="ngModel"
+        required
+        minlength="6">
+
+      <div class="erro" *ngIf="senha.invalid && (senha.touched || senha.dirty)">
+        <span *ngIf="senha.errors?.['required']">A senha é obrigatória.</span>
+        <span *ngIf="senha.errors?.['minlength']">A senha deve ter no mínimo 6 caracteres.</span>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="confirmarSenha">Confirmar Senha *</label>
+      <input
+        type="password"
+        id="confirmarSenha"
+        name="confirmarSenha"
+        [(ngModel)]="aluno.confirmarSenha"
+        #confirmarSenha="ngModel"
+        required>
+
+      <div class="erro" *ngIf="confirmarSenha.invalid && (confirmarSenha.touched || confirmarSenha.dirty)">
+        <span *ngIf="confirmarSenha.errors?.['required']">A confirmação da senha é obrigatória.</span>
+      </div>
+
+      <div class="erro" *ngIf="confirmarSenha.valid && (confirmarSenha.touched || confirmarSenha.dirty) && !senhasConferem()">
+        As senhas devem ser iguais.
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Gênero *</label>
+      <div class="radio-group">
+        <label>
+          <input
+            type="radio"
+            name="genero"
+            value="Masculino"
+            [(ngModel)]="aluno.genero"
+            #genero="ngModel"
+            required>
+          Masculino
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="genero"
+            value="Feminino"
+            [(ngModel)]="aluno.genero"
+            required>
+          Feminino
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="genero"
+            value="Outro"
+            [(ngModel)]="aluno.genero"
+            required>
+          Outro
+        </label>
+      </div>
+
+      <div class="erro" *ngIf="genero.invalid && (genero.touched || genero.dirty)">
+        O gênero é obrigatório.
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="cidade">Cidade *</label>
+      <select
+        id="cidade"
+        name="cidade"
+        [(ngModel)]="aluno.cidade"
+        #cidade="ngModel"
+        required>
+        <option value="">Selecione</option>
+        <option value="Colatina">Colatina</option>
+        <option value="Marilândia">Marilândia</option>
+        <option value="Linhares">Linhares</option>
+        <option value="Vitória">Vitória</option>
+        <option value="Serra">Serra</option>
+        <option value="Outra">Outra</option>
+      </select>
+
+      <div class="erro" *ngIf="cidade.invalid && (cidade.touched || cidade.dirty)">
+        A cidade é obrigatória.
+      </div>
+    </div>
+
+    <div class="campo checkbox">
+      <label>
+        <input
+          type="checkbox"
+          name="termos"
+          [(ngModel)]="aluno.termos"
+          #termos="ngModel"
+          required>
+        Aceito os termos *
+      </label>
+
+      <div class="erro" *ngIf="termos.invalid && (termos.touched || termos.dirty)">
+        Você deve aceitar os termos.
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="formMatricula.invalid || !senhasConferem()">
+      Cadastrar
+    </button>
+  </form>
+
+  <div class="resumo" *ngIf="dadosCadastrados">
+    <h2>Resumo do Cadastro</h2>
+    <p><strong>Nome:</strong> {{ dadosCadastrados.nome }}</p>
+    <p><strong>E-mail:</strong> {{ dadosCadastrados.email }}</p>
+    <p><strong>Idade:</strong> {{ dadosCadastrados.idade }}</p>
+    <p><strong>Gênero:</strong> {{ dadosCadastrados.genero }}</p>
+    <p><strong>Cidade:</strong> {{ dadosCadastrados.cidade }}</p>
+    <p><strong>Termos aceitos:</strong> {{ dadosCadastrados.termos ? 'Sim' : 'Não' }}</p>
+    <button type="button" (click)="enviar()" class="botao-enviar">Enviar</button>
+  </div>
+</div>
